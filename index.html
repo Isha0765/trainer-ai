@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Personal Trainer</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { margin: 0 0 4px; }
+    .sub { margin: 0 0 20px; opacity: 0.7; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    button, select { font: inherit; padding: 8px 14px; border-radius: 8px; }
+    #status { min-height: 1.4em; margin-bottom: 12px; }
+    .stage { position: relative; background: #000; border-radius: 12px; overflow: hidden; }
+    .stage video { display: block; width: 100%; }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #summary { margin: 20px 0 8px; font-size: 1.05rem; }
+    #reps { padding: 0; list-style: none; display: grid; gap: 10px; }
+    #reps li { border: 1px solid #8884; border-radius: 10px; padding: 12px; }
+    #reps li button { float: right; }
+    .score { font-weight: 700; font-size: 1.2rem; }
+    .good { color: #2e9e4f; } .ok { color: #d99a00; } .bad { color: #d6403a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AI Personal Trainer</h1>
+    <p class="sub">Upload a side-view video of your set and get every rep graded.</p>
+    <div class="controls">
+      <input type="file" id="file" accept="video/*" />
+      <select id="exercise"></select>
+      <button id="analyze" disabled>Analyze form</button>
+    </div>
+    <div id="tip" class="sub" style="margin-bottom:8px"></div>
+    <div id="status"></div>
+    <div class="stage">
+      <video id="video" controls playsinline muted></video>
+      <canvas id="overlay"></canvas>
+    </div>
+    <div id="summary"></div>
+    <ol id="reps"></ol>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
